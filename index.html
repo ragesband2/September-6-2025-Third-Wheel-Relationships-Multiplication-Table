@@ -1,0 +1,337 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Third Wheel Relationships Multiplication Table</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border: 2px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+            color: #555;
+        }
+
+        tr:hover {
+            transform: scale(1.02);
+            transition: transform 0.3s ease;
+        }
+
+        .month-name {
+            font-weight: bold;
+            color: #444;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .month-name:hover {
+            color: #007bff;
+            text-decoration: underline;
+        }
+
+        .result {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .total-section {
+            background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .glow-effect {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: hue-rotate(0deg) saturate(1) brightness(1); }
+            to { filter: hue-rotate(360deg) saturate(1.5) brightness(1.2); }
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 80%;
+            max-height: 80%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #ff6b6b;
+            transform: rotate(90deg);
+        }
+
+        .speech-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #28a745;
+            margin-left: 10px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+
+        .clickable-text {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .clickable-text:hover {
+            background-color: rgba(0, 123, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .summary-text {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .total-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #dc3545;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Third Wheel Relationships Multiplication Table</h1>
+        
+        <div class="table-container">
+            <table id="multiplicationTable">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Calculation</th>
+                        <th>Result</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Table rows will be generated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div class="total-section" id="totalSection">
+            <div class="summary-text">Total Third Party Relationships Girlfriends:</div>
+            <div class="total-number" id="totalNumber">0</div>
+            <button class="clickable-text" onclick="speakText('Total third party relationships girlfriends calculated as sum of monthly values.')">
+                Speak Total Summary
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal for images -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage" src="" alt="Month Image">
+    </div>
+
+    <script>
+        // Data for the multiplication table
+        const monthsData = [
+            { month: 'January', value: 1 },
+            { month: 'February', value: 2 },
+            { month: 'March', value: 3 },
+            { month: 'April', value: 4 },
+            { month: 'May', value: 5 },
+            { month: 'June', value: 6 },
+            { month: 'July', value: 7 },
+            { month: 'August', value: 8 },
+            { month: 'September', value: 9 },
+            { month: 'October', value: 10 },
+            { month: 'November', value: 11 },
+            { month: 'December', value: 12 }
+        ];
+
+        let totalSum = 0;
+
+        // Generate table rows
+        function generateTable() {
+            const tbody = document.querySelector('#multiplicationTable tbody');
+            
+            monthsData.forEach((data, index) => {
+                const result = data.value * 30;
+                totalSum += result;
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="month-name glow-effect" onclick="showImage(${index + 1})">${data.month}</span></td>
+                    <td>${data.value} × 30 Days</td>
+                    <td class="result">${result} Third Party Relationships Girlfriends</td>
+                    <td>
+                        <button class="clickable-text" onclick="speakText('${data.month}: ${data.value} times 30 equals ${result} third party relationships girlfriends.')">
+                            Speak
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Update total
+            document.getElementById('totalNumber').textContent = totalSum;
+        }
+
+        // Show image modal
+        function showImage(monthIndex) {
+            const modal = document.getElementById('imageModal');
+            const img = document.getElementById('modalImage');
+            
+            // Create a unique image URL based on month index
+            img.src = `https://picsum.photos/seed/month${monthIndex}/600/400.jpg`;
+            modal.style.display = 'flex';
+            
+            // Apply glow effect to the image
+            img.classList.add('glow-effect');
+            
+            // Remove glow effect after 2 seconds
+            setTimeout(() => {
+                img.classList.remove('glow-effect');
+            }, 2000);
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Text-to-speech function
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+                
+                // Change voice to female (if available)
+                const voices = speechSynthesis.getVoices();
+                const femaleVoice = voices.find(voice => voice.name.includes('Female') || voice.name.includes('Woman'));
+                if (femaleVoice) {
+                    utterance.voice = femaleVoice;
+                }
+                
+                speechSynthesis.speak(utterance);
+                
+                // Visual feedback
+                const button = event.target;
+                button.style.backgroundColor = '#17a2b8';
+                button.textContent = 'Speaking...';
+                
+                setTimeout(() => {
+                    button.style.backgroundColor = '';
+                    button.textContent = 'Speak';
+                }, 2000);
+            } else {
+                alert('Sorry, your browser does not support text-to-speech.');
+            }
+        }
+
+        // Initialize the table when the page loads
+        window.onload = function() {
+            generateTable();
+            speakText('Welcome to the Third Wheel Relationships Multiplication Table. This table shows calculations for each month from January to December.');
+        };
+
+        // Handle clicks outside the modal to close it
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+    </script>
+</body>
+</html>
